@@ -1,0 +1,32 @@
+БД gaming_team — «Інформаційна система геймерської команди»
+Лабораторна робота 2. Концептуальна та логічна модель бази даних
+Студент(ка): Боковенко О.
+------------------------------------------------------------------
+Що зроблено:
+  1. Розширено ER-діаграму загальної БД «company» (папка company/):
+     показано всі атрибути department, employee, customer, product, orders.
+  2. Проаналізовано предметну область «геймерська команда» (README.md):
+     опис, вимоги користувачів, питання 1-4, сутності, зв'язки, обмеження.
+  3. Побудовано ER-модель БД gaming_team:
+     5 сутностей (squad, member, opponent, tournament, performance) і 5 зв'язків.
+
+Файли:
+  README.md                                   — звіт / аналіз предметної області
+  Bokovenko_Lab2_ER_gaming_team.drawio        — ER-модель (редагується на сайті)
+  Bokovenko_Lab2_ER_gaming_team.png           — картинка для звіту
+  Bokovenko_Lab2_ER_gaming_team_code.txt      — код діаграми з сайту
+  company/                                    — завдання 1 (ER «company»)
+
+Відповідність загальній схемі «company»:
+  squad       ~ department     member      ~ employee
+  opponent    ~ customer       tournament  ~ product
+  performance ~ orders
+
+Як відкрити на https://app.diagrams.net/:
+  - файл:  File -> Open from -> Device -> вибрати .drawio;
+  - код:   Extras -> Edit Diagram -> вставити вміст *_code.txt -> OK.
+
+Позначення на схемі:
+  зелений прямокутник — сутність, оранжевий ромб — зв'язок, еліпс — атрибут;
+  підкреслений — первинний ключ, оранжевий еліпс — зовнішній ключ,
+  пунктир — необов'язковий атрибут; кратність — crow's foot (||, o|, o<).
