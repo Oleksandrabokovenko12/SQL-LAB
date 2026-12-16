@@ -1,0 +1,60 @@
+squad {
+	squad_id integer pk
+	squad_name varchar(30)
+	game varchar(20)
+	city varchar(30) def(Kyiv)
+	gaming_house varchar(50) null
+}
+
+member {
+	member_id integer pk
+	nickname varchar(20) unique
+	first_name varchar(30)
+	last_name varchar(30)
+	role varchar(20)
+	join_date date
+	squad_id integer null *> squad.squad_id
+	captain_id integer null *> member.member_id
+	salary float
+	bonus float null
+}
+
+opponent {
+	opponent_id integer pk increments
+	team_name varchar(40) unique
+	tag varchar(5)
+	country varchar(30)
+	region varchar(15)
+	founded_date date
+	world_rank integer(3)
+	contact_email varchar(50) null
+}
+
+tournament {
+	tournament_id integer pk
+	tournament_name varchar(40) unique
+	game varchar(20)
+	organizer varchar(30)
+	tier varchar(1)
+	format varchar(10)
+	location varchar(40)
+	start_date date
+	prize_pool float
+}
+
+game_match {
+	match_id bigint pk
+	tournament_id integer *> tournament.tournament_id
+	opponent_id integer null *> opponent.opponent_id
+	match_format varchar(3) def(BO3)
+	match_moment datetime
+	result varchar(5)
+}
+
+performance {
+	record_id integer pk increments
+	member_id integer *> member.member_id
+	match_id bigint *> game_match.match_id
+	kills integer def(0)
+	deaths integer def(0)
+}

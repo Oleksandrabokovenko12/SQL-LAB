@@ -1,0 +1,39 @@
+БД gaming_team — «Інформаційна система геймерської команди»
+Лабораторна робота 3.1. Зміна структури (ALTER TABLE), обмеження, дані
+Виконав(ла): Боковенко О.
+---------------------------------------------------------------------
+Що робить лаба (покроково, файл Lab_3.1_gaming_team_alter_data.sql):
+  0. Створює таблиці Лаби 3 (скрипт можна запускати окремо від Лаби 3).
+  1. CREATE TABLE — нова таблиця game_match (матч; аналог invoice).
+  2. PRIMARY KEY  — первинний ключ match_id.
+  3. ALTER TABLE ... DROP FOREIGN KEY / ADD / DROP COLUMN — турнір, суперник,
+     час і результат переносяться з performance у game_match; у performance
+     додаються match_id, kills, deaths.
+  4. MODIFY COLUMN — role VARCHAR(20) ('Performance Coach' = 17 символів),
+     team_name VARCHAR(40).
+  5. NULL / NOT NULL — contact_email і gaming_house стають необов'язковими.
+  6. FOREIGN KEY — performance -> game_match, game_match -> tournament / opponent.
+  7. UNIQUE та DEFAULT — унікальні nickname, team_name, tournament_name;
+     DEFAULT: city 'Kyiv', match_format 'BO3', kills/deaths 0.
+  8. INSERT — наповнення всіх 6 таблиць даними.
+  9. SELECT * та COUNT(*) для кожної таблиці.
+
+Кількість рядків після виконання:
+  squad 5, member 39, opponent 20, tournament 12, game_match 77, performance 385
+
+Файли:
+  Lab_3.1_gaming_team_alter_data.sql   — скрипт лаби
+  gaming_team_final_dbdesigner.txt     — фінальна схема (6 таблиць) для erd.dbdesigner.net
+
+Бізнес-логіка: команда грає МАТЧ на турнірі проти суперника; у матчі грають
+кілька учасників, і для кожного зберігається рядок статистики (performance).
+Матч без суперника (opponent_id NULL) — шоу-матч з мікс-командою.
+
+Як запустити (MySQL Workbench):
+  1. Підключитися до сервера MySQL.
+  2. File -> Open SQL Script... -> вибрати .sql файл
+     (або скопіювати текст файлу з GitHub кнопкою "Copy raw file" і вставити в нову вкладку Query).
+  3. Натиснути Ctrl+Shift+Enter (жовта блискавка "Execute") - виконується весь скрипт.
+  4. Результати кожного SELECT - у вкладках "Result N" внизу.
+  Якщо сервер не дозволяє CREATE DATABASE: закоментувати (--) рядки
+  CREATE DATABASE / USE і двічі клацнути свою схему в панелі SCHEMAS.
