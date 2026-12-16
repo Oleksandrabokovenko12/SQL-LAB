@@ -1,0 +1,37 @@
+БД gaming_team — «Інформаційна система геймерської команди»
+Лабораторна робота 3. Фізична модель бази даних
+Виконав(ла): Боковенко О.
+-----------------------------------------------
+Що робить лаба:
+  Скрипт gaming_team.sql створює базу «gaming_team» і 5 таблиць:
+    squad, member, opponent, tournament, performance
+  та зовнішні ключі між ними (ALTER TABLE ... ADD CONSTRAINT ... FOREIGN KEY).
+  Дані в цій лабі не додаються - лише структура.
+
+Файли:
+  gaming_team.sql               — скрипт створення таблиць (CREATE TABLE) = «предметна область.sql»
+  gaming_team_dbdesigner.txt    — опис таблиць для сайту https://erd.dbdesigner.net
+
+Відповідність загальній схемі «company»:
+  squad ~ department, member ~ employee, opponent ~ customer,
+  tournament ~ product, performance ~ orders
+
+Як запустити (MySQL Workbench):
+  1. Підключитися до сервера MySQL.
+  2. File -> Open SQL Script... -> вибрати .sql файл
+     (або скопіювати текст файлу з GitHub кнопкою "Copy raw file" і вставити в нову вкладку Query).
+  3. Натиснути Ctrl+Shift+Enter (жовта блискавка "Execute") - виконується весь скрипт.
+  4. Результати кожного SELECT - у вкладках "Result N" внизу.
+  Якщо сервер не дозволяє CREATE DATABASE: закоментувати (--) рядки
+  CREATE DATABASE / USE і двічі клацнути свою схему в панелі SCHEMAS.
+
+ER-діаграма на erd.dbdesigner.net:
+  1. Увійти на сайт, створити нову схему (New Schema, тип бази MySQL).
+  2. Відкрити текстовий редактор схеми і вставити вміст gaming_team_dbdesigner.txt
+     (формат як у методичці: pk, increments, def(...), null, *> для зв'язків).
+  3. Діаграма побудується автоматично; Export -> SQL / PNG.
+
+EER-схема в MySQL Workbench (альтернатива):
+  File -> New Model -> File -> Import -> Reverse Engineer MySQL Create Script...
+  -> вибрати gaming_team.sql -> галочка «Place imported objects on a diagram»
+  -> Execute -> Finish -> Arrange -> Autolayout -> File -> Export -> Export as PNG.
